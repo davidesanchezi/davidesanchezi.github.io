@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="David Sanchez is a finance student at Florida State University with interests in wealth management and insurance."
+    >
+    <title>David Sanchez | Finance Student</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172b45;
+        --muted: #4e5f72;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --accent: #782f40;
+        --accent-soft: #f3eee2;
+        --gold: #ceb888;
+        --line: #d7dfe7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(100% - 2rem, 1024px);
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem 0;
+      }
+
+      .wordmark {
+        color: var(--ink);
+        font-size: 0.95rem;
+        font-weight: 750;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .contact-link {
+        color: var(--ink);
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .contact-link:hover {
+        color: var(--accent);
+      }
+
+      main {
+        padding: clamp(3rem, 10vw, 7rem) 0 5rem;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 240px;
+        align-items: center;
+        gap: 2.5rem;
+        padding: clamp(2rem, 5vw, 3.5rem) 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .hero-copy {
+        max-width: 650px;
+      }
+
+      .headshot {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border: 3px solid var(--gold);
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: 50% 35%;
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 88px;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--accent) 0 42%,
+          var(--gold) 42% 100%
+        );
+        content: "";
+      }
+
+      .hero .eyebrow {
+        color: var(--ink);
+      }
+
+      .hero .eyebrow::before {
+        background: var(--gold);
+      }
+
+      .hero h1 {
+        color: var(--ink);
+      }
+
+      .hero .intro {
+        margin-top: 1.2rem;
+        color: var(--muted);
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0 0 1.1rem;
+        color: var(--ink);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 1.75rem;
+        height: 2px;
+        background: var(--gold);
+        content: "";
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(3rem, 9vw, 6.4rem);
+        font-weight: 720;
+        letter-spacing: -0.075em;
+        line-height: 0.98;
+      }
+
+      .intro {
+        max-width: 650px;
+        margin: 1.7rem 0 0;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      }
+
+      .intro strong {
+        color: var(--ink);
+        font-weight: 650;
+      }
+
+      .details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: clamp(3rem, 8vw, 5rem);
+      }
+
+      .skills-interest-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .card {
+        min-height: 174px;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--surface);
+      }
+
+      .card-label {
+        margin: 0 0 1.1rem;
+        color: var(--accent);
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card-value {
+        margin: 0;
+        font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+        font-weight: 650;
+        letter-spacing: -0.025em;
+        line-height: 1.35;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        margin: 0 0.35rem 0.4rem 0;
+        padding: 0.5rem 0.8rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--ink);
+        font-size: 0.95rem;
+        font-weight: 650;
+      }
+
+      .contact {
+        margin-top: clamp(3rem, 8vw, 5rem);
+        padding: clamp(1.5rem, 5vw, 2.5rem);
+        border-radius: 1rem;
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .resume-section {
+        margin-top: clamp(4rem, 9vw, 6rem);
+      }
+
+      .resume-heading {
+        margin-bottom: 2rem;
+      }
+
+      .resume-heading h2 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+      }
+
+      .resume-heading p {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+      }
+
+      .resume-block {
+        padding: 1.65rem 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .resume-block h3 {
+        margin: 0 0 1.1rem;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .resume-entry + .resume-entry {
+        margin-top: 1.75rem;
+        padding-top: 1.75rem;
+        border-top: 1px dashed var(--line);
+      }
+
+      .resume-entry-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .resume-entry-heading h4 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .resume-entry-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        text-align: right;
+      }
+
+      .resume-role {
+        margin: 0.15rem 0 0.65rem;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .resume-copy,
+      .resume-list {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .resume-download {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-top: 1.25rem;
+        padding: 1.5rem;
+        border: 1px solid #e5d9bb;
+        border-radius: 1rem;
+        background: #f6f1e5;
+      }
+
+      .resume-download h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
+      }
+
+      .resume-download p {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+      }
+
+      .resume-link {
+        flex: 0 0 auto;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--gold);
+        border-radius: 0.65rem;
+        background: var(--ink);
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .contact h2 {
+        margin: 0;
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .contact p {
+        margin: 0.5rem 0 1.5rem;
+        color: #d7dce5;
+      }
+
+      .contact-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+      }
+
+      .contact-list a {
+        color: var(--gold);
+        overflow-wrap: anywhere;
+        text-underline-offset: 0.22em;
+      }
+
+      footer {
+        padding: 0 0 2rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 1.75rem;
+        }
+
+        .hero-copy {
+          grid-column: 1;
+          grid-row: 2;
+        }
+
+        .headshot {
+          grid-column: 1;
+          grid-row: 1;
+          width: 160px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .details,
+        .skills-interest-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          min-height: auto;
+        }
+
+        .resume-entry-heading,
+        .resume-download {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .resume-entry-heading p {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="wordmark" href="#top">David Sanchez</a>
+        <nav aria-label="Main navigation">
+          <a class="contact-link" href="#resume">Resume</a>
+          <a class="contact-link" href="#contact">Get in Touch</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-label="Introduction">
+          <div class="hero-copy">
+            <p class="eyebrow">Finance student · Florida State University</p>
+            <h1>David<br>Sanchez</h1>
+            <p class="intro">
+              I’m seeking a challenging opportunity in finance or insurance. I
+              adapt quickly, enjoy learning and exploring new ideas, and thrive
+              in new environments.
+            </p>
+          </div>
+          <img
+            class="headshot"
+            src="headshot.jpeg"
+            alt="Headshot of David Sanchez"
+            width="240"
+            height="240"
+          >
+        </section>
+
+        <section class="details" aria-label="Profile">
+          <article class="card">
+            <p class="card-label">Education</p>
+            <p class="card-value">Florida State University</p>
+            <p class="intro" style="margin-top: 0.45rem; font-size: 1rem">
+              Finance Major · Expected Graduation: 2028
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-label">Areas of Interest</p>
+            <p>
+              <span class="tag">Wealth Management</span>
+              <span class="tag">Insurance</span>
+            </p>
+          </article>
+        </section>
+
+        <section class="resume-section" id="resume" aria-labelledby="resume-title">
+          <div class="resume-heading">
+            <p class="eyebrow">Background and Experience</p>
+            <h2 id="resume-title">Resume Preview</h2>
+            <p>A closer look at two milestones in my experience.</p>
+          </div>
+
+          <section class="resume-block" aria-labelledby="experience-title">
+            <h3 id="experience-title">Featured Experience</h3>
+            <article class="resume-entry">
+              <div class="resume-entry-heading">
+                <h4>Abacus Global Management</h4>
+                <p>May–July 2026</p>
+              </div>
+              <p class="resume-role">Client Direct Representative · Summer Intern</p>
+              <p class="resume-copy">
+                Supported clients through life insurance sales and explained
+                how coverage can contribute to long-term financial planning.
+              </p>
+            </article>
+            <article class="resume-entry">
+              <div class="resume-entry-heading">
+                <h4>Onlyjerseyz</h4>
+                <p>January 2023–December 2024</p>
+              </div>
+              <p class="resume-role">Co-founder and Chief Financial Officer</p>
+              <p class="resume-copy">
+                Co-founded an e-commerce sports jersey company while in high
+                school, growing international sales to more than 300 units.
+                Managed budgeting, cash flow, pricing, and margin analysis.
+              </p>
+            </article>
+          </section>
+
+          <div class="resume-download">
+            <div>
+              <h3>Want to see more?</h3>
+              <p>Download the PDF to see my full resume and additional details.</p>
+            </div>
+            <a
+              class="resume-link"
+              href="David-Sanchez-Resume.pdf"
+              download
+            >Download Full Resume (PDF)</a>
+          </div>
+        </section>
+
+        <section
+          class="resume-section"
+          id="skills-interests"
+          aria-labelledby="skills-interests-title"
+        >
+          <div class="resume-heading">
+            <p class="eyebrow">More About Me</p>
+            <h2 id="skills-interests-title">Skills &amp; Interests</h2>
+          </div>
+          <div class="skills-interest-grid">
+            <article class="card">
+              <p class="card-label">Skills and Languages</p>
+              <p class="card-value">Microsoft Office · Salesforce · Quickbase</p>
+              <p class="intro" style="margin-top: 0.75rem; font-size: 1rem">
+                Spanish (native) · English (native)
+              </p>
+            </article>
+            <article class="card">
+              <p class="card-label">Interests</p>
+              <p>
+                <span class="tag">Soccer</span>
+                <span class="tag">Gym</span>
+                <span class="tag">Auto Racing</span>
+                <span class="tag">Movies</span>
+                <span class="tag">Travel</span>
+                <span class="tag">Exploring New Cuisines</span>
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Let’s Connect.</h2>
+          <p>Reach out by email or find me on LinkedIn.</p>
+          <div class="contact-list">
+            <a href="mailto:davidsanchezitriago@gmail.com">Email David</a>
+            <a href="tel:+17543097095">(754) 303-7095</a>
+            <a
+              href="https://www.linkedin.com/in/davidsanchez-"
+              target="_blank"
+              rel="noreferrer"
+            >LinkedIn</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>© 2026 David Sanchez</footer>
+    </div>
+  </body>
+</html>
